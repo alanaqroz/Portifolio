@@ -8,7 +8,7 @@ export function SiteFooter() {
           Alana Queiroz <span aria-hidden="true">·</span> Curitiba, 2026
         </p>
         <p className="site-footer__colophon">
-          Colofão: construído com React, TypeScript e Vite. Tipografia em Bodoni Moda, Inter e Caveat, todas sob licença SIL Open Font License.
+          Colofão: construído com React, TypeScript e Vite. Tipografia em Bricolage Grotesque, Instrument Serif e DM Mono, todas sob licença SIL Open Font License.
         </p>
         <ul className="site-footer__links" aria-label="Redes profissionais">
           {socialLinks.map((link) => (
