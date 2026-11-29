@@ -2,9 +2,9 @@
 
 Portfólio pessoal de **Alana Queiroz (Lana)**: estudante de Ciência da Computação na PUCPR e participante da Apple Developer Academy.
 
-> Desenho e programo apps para iPhone.
+> Desenvolvedora e designer nas horas vagas.
 
-O site é pensado como uma publicação editorial — painéis de cor, tipografia serifada de alto contraste, fotos impressas e poucas anotações à mão — apresentando quatro projetos: **Auris**, **Zip It**, **Sky Bound** e **AEGIS**, cada um com seu estudo de caso.
+O site alterna duas superfícies — PAPEL (creme e bordô, tira de filme, notas recortadas) e TELA (escura, interface de celular, ticket, chat) — apresentando quatro projetos: **Auris**, **Zip It**, **Sky Bound** e **AEGIS**, cada um com seu estudo de caso.
 
 ## Rodando localmente
 
@@ -62,7 +62,7 @@ HTML semântico, hierarquia de títulos, link "pular para o conteúdo", foco vis
 
 ## Créditos
 
-- Tipografia: [Bodoni Moda](https://fonts.google.com/specimen/Bodoni+Moda), [Inter](https://fonts.google.com/specimen/Inter) e [Caveat](https://fonts.google.com/specimen/Caveat), todas sob SIL Open Font License, servidas localmente via [Fontsource](https://fontsource.org).
+- Tipografia: [Mynerve](https://fonts.google.com/specimen/Mynerve), [Inter](https://fonts.google.com/specimen/Inter) e [Courier Prime](https://fonts.google.com/specimen/Courier+Prime), todas sob SIL Open Font License, servidas localmente via [Fontsource](https://fontsource.org).
 - Construído com React, TypeScript e Vite.
 
 ## Contato
