@@ -4,10 +4,10 @@ import { APP_STORE } from './projects';
 export const person = {
   name: 'Alana Queiroz',
   nickname: 'Lana',
-  tagline: 'Desenho e programo apps para iPhone.',
+  role: 'desenvolvedora e designer nas horas vagas',
   intro:
     'Estudo Ciência da Computação na PUCPR, faço parte da Apple Developer Academy e aprendo construindo. Dois dos meus apps já estão na App Store.',
-  disciplines: ['Computer Science', 'Product Design', 'iOS Development'],
+  disciplines: ['Computer Science', 'Product Design', 'Software Development'],
   based: 'Curitiba, PR',
   coords: '25°25′ S · 49°16′ O',
 };
@@ -18,19 +18,16 @@ export const person = {
  */
 export const sections = [
   { id: 'inicio', label: 'Início' },
-  { id: 'trabalhos', label: 'Trabalhos' },
+  { id: 'trabalhos', label: 'Cases' },
   { id: 'sobre', label: 'Sobre' },
-  { id: 'formacao', label: 'Formação' },
+  { id: 'habilidades', label: 'Habilidades' },
   { id: 'contato', label: 'Contato' },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];
 
-export const sectionNumber = (id: SectionId) =>
-  String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
-
-export const sectionEyebrow = (id: SectionId) =>
-  `${sectionNumber(id)} — ${sections.find((s) => s.id === id)!.label}`;
+/** Rótulo de seção, sem número: só o nome, em minúsculas. */
+export const sectionEyebrow = (id: SectionId) => sections.find((s) => s.id === id)!.label.toLowerCase();
 
 export const socialLinks: ExternalLink[] = [
   { label: 'GitHub', href: 'https://github.com/alanaqroz' },
@@ -44,12 +41,21 @@ export const publishedApps: ExternalLink[] = [
 
 export const about = {
   title: 'A little far from home.',
-  paragraphs: [
-    'Sou a Lana — Alana Queiroz no papel. Estudo Ciência da Computação na PUCPR e desenvolvo produtos digitais.',
-    'Sou de Marabá, no Pará. Aos 17 anos, saí de lá para morar sozinha em Curitiba e continuar meus estudos. Foi uma mudança enorme: uma cidade nova, uma rotina nova e muita coisa para descobrir por conta própria.',
-    'Hoje divido o tempo entre a PUCPR e a Apple Developer Academy. Nos projetos, gosto de passar por mais de uma etapa — no Sky Bound, passei por todas: produto, interface, código e publicação.',
-    'Este portfólio reúne um pouco desse caminho: projetos que construí, coisas que aprendi e ideias que ainda quero explorar.',
-  ],
+  /**
+   * A seção Sobre é uma conversa. As perguntas ("them") são só a moldura;
+   * as respostas ("me") são o texto da Lana, sem nada inventado.
+   */
+  chat: [
+    { from: 'them', text: 'oi! quem é você?' },
+    { from: 'me', text: 'Sou a Lana — Alana Queiroz no papel. Estudo Ciência da Computação na PUCPR e trabalho com desenvolvimento e design de produto.' },
+    { from: 'them', text: 'de onde você é?' },
+    { from: 'me', text: 'Sou de Marabá, no Pará. Aos 17 anos, saí de lá para morar sozinha em Curitiba e continuar meus estudos.' },
+    { from: 'me', text: 'Foi uma mudança enorme: uma cidade nova, uma rotina nova e muita coisa para descobrir por conta própria.' },
+    { from: 'them', text: 'e hoje?' },
+    { from: 'me', text: 'Hoje divido o tempo entre a PUCPR e a Apple Developer Academy. Nos projetos, gosto de passar por mais de uma etapa — no Sky Bound, passei por todas: produto, interface, código e publicação.' },
+    { from: 'them', text: 'o que tem aqui?' },
+    { from: 'me', text: 'Um pouco desse caminho: projetos que construí, coisas que aprendi e ideias que ainda quero explorar.' },
+  ] as { from: 'me' | 'them'; text: string }[],
   /**
    * Foto opcional. Para adicionar: coloque o arquivo em public/images/
    * e preencha { src: 'images/lana.webp', alt: 'Descrição da foto', width, height }.
@@ -105,48 +111,58 @@ export const education = [
   },
 ];
 
-export type SkillGroup = {
-  title: string;
-  note: string;
-  items: { name: string; usedIn?: string }[];
+export type Skill = {
+  name: string;
+  /** slugs dos projetos onde a ferramenta foi usada (aparecem como ícones) */
+  uses?: string[];
+  /** quando não é um dos quatro projetos */
+  note?: string;
 };
+
+export type SkillGroup = { id: string; title: string; caption: string; items: Skill[] };
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Development',
-    note: 'o que uso para construir',
+    id: 'dev',
+    title: 'desenvolvimento',
+    caption: 'o que eu uso para construir',
     items: [
-      { name: 'Swift', usedIn: 'Zip It, Sky Bound' },
-      { name: 'SwiftUI', usedIn: 'Zip It, Sky Bound' },
-      { name: 'SwiftData', usedIn: 'Sky Bound' },
-      { name: 'Foundation Models e WeatherKit', usedIn: 'Zip It' },
-      { name: 'RevenueCat e PostHog', usedIn: 'Zip It' },
-      { name: 'AVFoundation e API da OpenAI', usedIn: 'Auris' },
-      { name: 'MVVM', usedIn: 'Zip It, Sky Bound' },
-      { name: 'UIKit ↔ SwiftUI', usedIn: 'Sky Bound (ImagePicker)' },
-      { name: 'Python, Java, JavaScript', usedIn: 'projetos da graduação' },
+      { name: 'Swift e SwiftUI', uses: ['zip-it', 'sky-bound', 'auris'] },
+      { name: 'SwiftData', uses: ['sky-bound'] },
+      { name: 'MVVM', uses: ['zip-it', 'sky-bound'] },
+      { name: 'Foundation Models', uses: ['zip-it'] },
+      { name: 'WeatherKit', uses: ['zip-it'] },
+      { name: 'AVFoundation (câmera)', uses: ['auris'] },
+      { name: 'API da OpenAI', uses: ['auris'] },
+      { name: 'RevenueCat e PostHog', uses: ['zip-it'] },
+      { name: 'UIKit ↔ SwiftUI', uses: ['sky-bound'] },
+      { name: 'Python, Java, JavaScript', note: 'projetos da graduação' },
     ],
   },
   {
-    title: 'Product Design',
-    note: 'como penso antes de codar',
+    id: 'design',
+    title: 'design de produto',
+    caption: 'como eu penso antes de codar',
     items: [
-      { name: 'UX e UI para iOS', usedIn: 'Sky Bound, Zip It' },
-      { name: 'Prototipação', usedIn: 'Figma' },
-      { name: 'Pesquisa com usuários e jornada', usedIn: 'Auris' },
-      { name: 'Acessibilidade (VoiceOver, Dynamic Type)', usedIn: 'Auris, Sky Bound' },
-      { name: 'Marketing e métricas de app', usedIn: 'Zip It' },
-      { name: 'Documentação e narrativa de produto', usedIn: 'AEGIS' },
+      { name: 'UX e UI para iOS', uses: ['sky-bound', 'zip-it', 'auris'] },
+      { name: 'Pesquisa com usuários e jornada', uses: ['auris'] },
+      { name: 'Acessibilidade (VoiceOver, Dynamic Type)', uses: ['auris', 'sky-bound'] },
+      { name: 'Redesign a partir do que está no ar', uses: ['zip-it'] },
+      { name: 'Marketing e métricas de app', uses: ['zip-it'] },
+      { name: 'Documentação e narrativa de produto', uses: ['aegis'] },
+      { name: 'Prototipação no Figma', uses: ['sky-bound', 'zip-it', 'auris'] },
     ],
   },
   {
-    title: 'Tools & Workflow',
-    note: 'onde o trabalho acontece',
+    id: 'tools',
+    title: 'ferramentas',
+    caption: 'onde o trabalho acontece',
     items: [
-      { name: 'Xcode' },
-      { name: 'Figma' },
-      { name: 'Git e GitHub' },
-      { name: 'App Store Connect', usedIn: '2 apps publicados' },
+      { name: 'Xcode', uses: ['zip-it', 'sky-bound', 'auris'] },
+      { name: 'Figma', uses: ['sky-bound', 'zip-it', 'auris'] },
+      { name: 'App Store Connect', uses: ['zip-it', 'sky-bound'] },
+      { name: 'Git e GitHub', uses: ['zip-it', 'sky-bound', 'auris', 'aegis'] },
+      { name: 'Accessibility Inspector', uses: ['auris'] },
     ],
   },
 ];
