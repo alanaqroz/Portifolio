@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 
 /*
  * Roteador mínimo baseado em query string:
@@ -19,18 +20,33 @@ type RouterValue = Route & { navigate: (href: string) => void };
 
 const RouterContext = createContext<RouterValue | null>(null);
 
+/**
+ * Troca de página com a View Transitions API: a imagem do projeto "voa" da
+ * lista para a abertura do case (elementos com o mesmo view-transition-name).
+ * Sem suporte, ou com redução de movimento, a troca é instantânea.
+ */
+function withTransition(update: () => void) {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!doc.startViewTransition || reduce) {
+    update();
+    return;
+  }
+  doc.startViewTransition(() => flushSync(update));
+}
+
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [route, setRoute] = useState<Route>(readRoute);
 
   useEffect(() => {
-    const onPop = () => setRoute(readRoute());
+    const onPop = () => withTransition(() => setRoute(readRoute()));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = useCallback((href: string) => {
     window.history.pushState(null, '', href);
-    setRoute(readRoute());
+    withTransition(() => setRoute(readRoute()));
   }, []);
 
   return <RouterContext.Provider value={{ ...route, navigate }}>{children}</RouterContext.Provider>;
