@@ -1,103 +1,48 @@
-import { about, habits, sectionEyebrow } from '../content/site';
-import { projects } from '../content/projects';
-import { Link, caseHref } from '../lib/router';
+import { about, sectionEyebrow } from '../content/site';
+import { Chat, Ticket } from '../components/Kit';
 import { HandNote, PhotoPrint } from '../components/Paper';
 
-/** Régua de meridiano: Marabá e Curitiba estão quase na mesma longitude (~49° O). */
-function Meridian() {
+/*
+ * Sobre em TELA (referência 1): uma conversa de celular. As perguntas são só a
+ * moldura; as respostas são o texto da Lana. Ao lado, o "ticket" da mudança
+ * de Marabá para Curitiba — sem avião, só os fatos.
+ */
+export function About() {
   const { from, to, distance } = about.route;
   return (
-    <figure className="meridian" aria-labelledby="meridian-caption">
-      <div className="meridian__ruler" aria-hidden="true">
-        <span className="meridian__tick meridian__tick--top" />
-        <span className="meridian__line" />
-        <span className="meridian__tick meridian__tick--bottom" />
-        <span className="meridian__lon">49° O</span>
-      </div>
-      <ol className="meridian__stops">
-        <li className="meridian__stop">
-          <span className="meridian__city">
-            {from.city}, {from.state}
-          </span>
-          <span className="meridian__coords">
-            {from.lat} · {from.lon}
-          </span>
-        </li>
-        <li className="meridian__stop meridian__stop--middle">
-          <span className="meridian__age">aos 17</span>
-          <span className="meridian__coords">{distance}</span>
-        </li>
-        <li className="meridian__stop">
-          <span className="meridian__city">
-            {to.city}, {to.state}
-          </span>
-          <span className="meridian__coords">
-            {to.lat} · {to.lon}
-          </span>
-        </li>
-      </ol>
-      <HandNote className="meridian__note" rotate={-5}>
-        quase a mesma longitude: no mapa, é só descer
-      </HandNote>
-      <figcaption id="meridian-caption" className="visually-hidden">
-        De Marabá, no Pará, a Curitiba, no Paraná: cerca de 2.200 quilômetros em linha reta para o sul, quase sobre o mesmo meridiano.
-      </figcaption>
-    </figure>
-  );
-}
-
-export function About() {
-  return (
-    <section id="sobre" className="about" aria-labelledby="about-title">
+    <section id="sobre" className="about surface-screen" aria-labelledby="about-title">
       <div className="container--wide about__grid">
         <header className="about__head" data-reveal>
           <p className="eyebrow">{sectionEyebrow('sobre')}</p>
-          <h2 id="about-title" className="about__title" lang="en">
-            A little far <em>from home.</em>
+          <h2 id="about-title" className="about__title">
+            sobre
           </h2>
-          <HandNote className="about__translation" rotate={-3}>
-            um pouco longe de casa
-          </HandNote>
+          <p className="about__sub" lang="en">
+            {about.title}
+          </p>
         </header>
 
-        <div className="about__text" data-reveal>
-          {about.paragraphs.map((p, i) => (
-            <p key={i} className={i === 0 ? 'about__lead' : undefined}>
-              {p}
-            </p>
-          ))}
+        <div className="about__chat" data-reveal>
+          <Chat name="Lana" day="hoje" messages={about.chat} />
         </div>
 
-        <div className="about__aside" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
-          {about.photo && (
-            <PhotoPrint image={{ ...about.photo, caption: 'Lana' }} rotate={-3} tape className="about__photo" />
-          )}
-          <Meridian />
+        <div className="about__side" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
+          {about.photo && <PhotoPrint image={{ ...about.photo, caption: 'Lana' }} rotate={-3} tape className="about__photo" />}
+          <Ticket
+            kicker="a mudança"
+            title={`${from.city} → ${to.city}`}
+            rows={[
+              { label: 'de', value: `${from.city}, ${from.state} · ${from.lat}` },
+              { label: 'para', value: `${to.city}, ${to.state} · ${to.lat}` },
+              { label: 'idade', value: '17 anos' },
+              { label: 'distância', value: distance.replace('≈ ', '≈') },
+              { label: 'longitude', value: `quase a mesma · ${to.lon.replace('49°16′ O', '~49° O')}` },
+            ]}
+          />
+          <HandNote className="about__note" rotate={-4}>
+            quase a mesma longitude: no mapa, é só descer
+          </HandNote>
         </div>
-
-        <section className="habits" aria-labelledby="habits-title">
-          <h3 id="habits-title" className="habits__title">
-            Como eu trabalho
-          </h3>
-          <p className="habits__intro">Quatro hábitos que se repetem nos meus projetos — cada um com a prova do lado.</p>
-          <ol className="habits__list">
-            {habits.map((h, i) => {
-              const project = projects.find((p) => p.slug === h.project)!;
-              return (
-                <li key={h.title} className="habit" data-reveal style={{ ['--reveal-delay' as string]: `${i * 80}ms` }}>
-                  <span className="habit__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <p className="habit__title">{h.title}</p>
-                  <p className="habit__proof">{h.proof}</p>
-                  <Link href={caseHref(project.slug)} className="habit__link">
-                    Ver no {project.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
       </div>
     </section>
   );

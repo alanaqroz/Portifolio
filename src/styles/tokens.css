@@ -1,55 +1,58 @@
 /* ==========================================================================
-   Design tokens — Caderno de produto de Alana Queiroz
-   Todas as decisões visuais partem daqui. Mude um valor e o site inteiro acompanha.
+   Design tokens — Alana Queiroz: rolo de filme + tela de celular
+   Duas superfícies se alternam: PAPEL (creme e bordô, recorte) e TELA (escura,
+   interface de celular). Mude um valor aqui e o site inteiro acompanha.
    ========================================================================== */
 
 :root {
-  /* — Paleta base (referência editorial) — */
-  --color-butter: #fff0b3;      /* amarelo-manteiga: fundo principal */
-  --color-sky: #b6cfd8;         /* azul pastel acinzentado: painéis */
-  --color-paper: #f7f5ef;       /* branco quente: respiro, folhas de papel */
-  --color-cream: #fff5cf;       /* amarelo-creme: notas, destaques suaves */
-  --color-coffee: #684a3d;      /* marrom-café: texto corrido */
-  --color-ink: #465d68;         /* azul profundo: títulos e leitura */
-  --color-rust: #b95c35;        /* laranja queimado: detalhes pontuais */
+  /* — Paleta — */
+  --color-oxblood: #7b1517;      /* bordô: a cor da marca */
+  --color-oxblood-deep: #4a0b0d; /* bordô escuro: degradês e sombras */
+  --color-oxblood-bright: #a3242a; /* bordô claro: detalhes sobre o escuro */
+  --color-night: #120a0a;        /* quase-preto avermelhado: superfície TELA */
+  --color-night-soft: #1f1213;
+  --color-cream: #ebe5dc;        /* creme: superfície PAPEL */
+  --color-paper: #f6f2ea;        /* papel das notas */
+  --color-stone: #bdb7ae;        /* cinza quente da moldura */
+  --color-blush: #e8c7c0;        /* rosado suave: texto secundário sobre bordô */
+  --color-white: #ffffff;
+  --color-ink: #1d1414;          /* texto sobre papel */
+  --color-ink-soft: #5b4a47;     /* texto secundário sobre papel (7:1 no creme) */
 
-  /* — Variações para contraste (WCAG AA) — */
-  --color-ink-strong: #2f4049;  /* texto pequeno sobre o azul pastel (6.6:1) */
-  --color-rust-text: #9a4625;   /* laranja para texto pequeno (≥5.6:1) */
-  --color-sky-soft: #d3e3e9;
-  --color-sky-deep: #8fb1bf;
-  --color-line: rgba(70, 93, 104, 0.22);
-  --color-line-strong: rgba(70, 93, 104, 0.45);
-  --color-tape: rgba(255, 245, 207, 0.78);
-
-  /* — Papéis semânticos — */
-  --bg: var(--color-butter);
+  /* — Papéis semânticos (superfície PAPEL por padrão) — */
+  --bg: var(--color-cream);
   --surface: var(--color-paper);
-  --text: var(--color-coffee);
+  --text: var(--color-ink);
+  --text-soft: var(--color-ink-soft);
   --heading: var(--color-ink);
-  --accent: var(--color-rust);
-  --focus: var(--color-rust-text);
+  --accent: var(--color-oxblood);
+  --line: rgba(29, 20, 20, 0.18);
+  --focus: var(--color-oxblood);
 
-  /* — Tipografia — */
-  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  /* — Tipografia —
+     Bricolage Grotesque: títulos (em minúsculas, como na referência 1) e leitura.
+     Instrument Serif itálico: detalhes delicados (como "my abilities" na referência 2).
+     DM Mono: rótulos, fichas e legendas. */
+  --font-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* nomes antigos mantidos como apelidos */
+  --font-hand: var(--font-serif);
+  --font-type: var(--font-mono);
 
-  /* Escala fluida: mínimo no celular, máximo em telas grandes */
-  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);    /* legendas, numeração */
-  --step--1: clamp(0.84rem, 0.82rem + 0.12vw, 0.92rem);  /* metadados */
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);        /* corpo */
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);     /* lead */
-  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);       /* h3 */
-  --step-3: clamp(2rem, 1.6rem + 1.9vw, 3.2rem);         /* h2 */
-  --step-4: clamp(2.6rem, 1.9rem + 3.4vw, 5rem);         /* títulos de projeto */
-  --step-5: clamp(3.4rem, 2.2rem + 6vw, 8.5rem);         /* capa */
-  --step-6: clamp(4rem, 2rem + 10vw, 12rem);             /* tipografia gigante */
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.82rem + 0.12vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
+  --step-4: clamp(2.5rem, 1.8rem + 3.2vw, 4.6rem);
+  --step-5: clamp(3.2rem, 2rem + 5.5vw, 7.5rem);
 
-  --leading-tight: 0.92;
-  --leading-snug: 1.2;
-  --leading-body: 1.62;
-  --tracking-caps: 0.14em;
+  --leading-tight: 1;
+  --leading-snug: 1.18;
+  --leading-body: 1.6;
+  --tracking-caps: 0.12em;
 
   /* — Espaçamento (base 4px) — */
   --space-1: 0.25rem;
@@ -61,24 +64,30 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --space-10: 8rem;
-  --section-gap: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --section-gap: clamp(4rem, 2.5rem + 6vw, 8.5rem);
 
   /* — Layout — */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
   --width-text: 38rem;
   --width-content: 72rem;
-  --width-wide: 88rem;
+  --width-wide: 84rem;
   --header-height: 3.75rem;
 
-  /* — Bordas e sombras — */
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  /* — Formas — */
+  --radius-sm: 4px;
+  --radius-card: 18px;           /* cartões de interface (referência 1) */
+  --radius-pill: 999px;
   --radius-device: 2.6rem;
-  --border-hair: 1px solid var(--color-line);
-  --shadow-paper: 0 1px 1px rgba(104, 74, 61, 0.08), 0 8px 20px -12px rgba(104, 74, 61, 0.35);
-  --shadow-lift: 0 2px 2px rgba(104, 74, 61, 0.08), 0 22px 40px -18px rgba(104, 74, 61, 0.45);
-  --shadow-device: 0 30px 60px -30px rgba(47, 64, 73, 0.6);
+
+  /* — Sombras — */
+  --shadow-paper: 0 1px 1px rgba(29, 20, 20, 0.1), 0 10px 22px -14px rgba(29, 20, 20, 0.45);
+  --shadow-lift: 0 2px 3px rgba(29, 20, 20, 0.12), 0 24px 44px -20px rgba(29, 20, 20, 0.55);
+  --shadow-screen: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+
+  /* — Texturas — */
+  --halftone: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.3px, transparent 1.6px);
+  --halftone-dark: radial-gradient(circle, rgba(29, 20, 20, 0.55) 1.3px, transparent 1.6px);
+  --gradient-card: linear-gradient(160deg, var(--color-oxblood-bright) 0%, var(--color-oxblood) 38%, var(--color-oxblood-deep) 100%);
 
   /* — Movimento — */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -87,17 +96,37 @@
   --duration-slow: 700ms;
 
   /* — Camadas — */
-  --z-decor: 0;
   --z-content: 1;
   --z-float: 2;
   --z-header: 50;
 }
 
-/* Breakpoints (referência — CSS custom properties não funcionam em @media):
-   --bp-sm: 36rem  (576px)  celular grande
-   --bp-md: 48rem  (768px)  tablet
-   --bp-lg: 64rem  (1024px) notebook
-   --bp-xl: 80rem  (1280px) desktop */
+/* Superfície TELA: qualquer bloco com .surface-screen troca os papéis semânticos */
+.surface-screen {
+  --bg: var(--color-night);
+  --surface: var(--color-night-soft);
+  --text: rgba(255, 255, 255, 0.86);
+  --text-soft: rgba(255, 255, 255, 0.66);
+  --heading: var(--color-white);
+  --line: rgba(255, 255, 255, 0.16);
+  --focus: var(--color-blush);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Superfície BORDÔ */
+.surface-oxblood {
+  --bg: var(--color-oxblood);
+  --text: rgba(255, 255, 255, 0.9);
+  --text-soft: var(--color-blush);
+  --heading: var(--color-white);
+  --line: rgba(255, 255, 255, 0.22);
+  --focus: var(--color-white);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Breakpoints (referência): 36rem celular grande · 48rem tablet · 64rem notebook · 80rem desktop */
 
 @media (prefers-reduced-motion: reduce) {
   :root {

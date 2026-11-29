@@ -1,88 +1,100 @@
-import { useState, type ReactNode } from 'react';
-import { person } from '../content/site';
-import { aurisImages, projects, skyboundImages, zipitImages } from '../content/projects';
-import { DeviceFrame, HandNote, PhotoPrint } from '../components/Paper';
+import { person, socialLinks } from '../content/site';
+import { projects, zipitImages } from '../content/projects';
+import { stats, vt } from '../content/visuals';
+import { ProjectAvatar } from '../components/Avatar';
 import { Arrow } from '../components/Links';
 import { Link, caseHref, homeHref } from '../lib/router';
 
 /*
- * Capa: o nome, uma frase específica e — já na primeira tela — o índice dos
- * quatro projetos. Passar o mouse (ou o foco do teclado) em um projeto troca a
- * prévia no painel azul.
+ * Abertura em forma de PERFIL (referência 1): cartão com avatar, bio e
+ * contadores reais; frase grande em minúsculas ao lado; e uma fileira de
+ * destaques — os cases — que abrem como stories.
  */
-
-const previews: Record<string, ReactNode> = {
-  auris: <PhotoPrint image={{ ...aurisImages.bento, alt: '', caption: undefined }} rotate={-2} className="hero__preview-wide" loading="eager" />,
-  'zip-it': <DeviceFrame image={{ ...zipitImages.listScreen, alt: '' }} rotate={4} className="hero__preview-device" loading="eager" />,
-  'sky-bound': (
-    <PhotoPrint image={{ ...skyboundImages.icon, alt: '', caption: 'Sky Bound, 2025' }} rotate={-5} tape className="hero__preview-print" loading="eager" />
-  ),
-  aegis: (
-    <div className="hero__preview-dossier">
-      <p className="hero__preview-stamp">Hackathon · 2026</p>
-      <p className="hero__preview-title">AEGIS</p>
-      <p className="hero__preview-laws">LGPD · GDPR · ISO 27001</p>
-    </div>
-  ),
-};
-
 export function Cover() {
-  const [active, setActive] = useState('zip-it');
-
   return (
-    <section id="inicio" className="hero" aria-labelledby="cover-title">
-      <div className="hero__grid container--wide">
-        <div className="hero__intro">
-          <p className="hero__meta folio">
-            {person.based} <span aria-hidden="true">·</span> {person.coords}
-          </p>
-          <h1 id="cover-title" className="hero__name" tabIndex={-1}>
-            <span>Alana</span> <span className="hero__name-last">Queiroz</span>
-          </h1>
-          <HandNote className="hero__nickname" rotate={-6}>
-            (ou só {person.nickname})
-          </HandNote>
-          <p className="hero__lead">{person.tagline}</p>
-          <p className="hero__text">{person.intro}</p>
-          <p className="hero__disciplines">{person.disciplines.join(' · ')}</p>
-          <Link href={homeHref('sobre')} className="hero__more">
-            Quem é a Lana <Arrow direction="down" />
-          </Link>
-        </div>
+    <section id="inicio" className="profile surface-screen" aria-labelledby="cover-title">
+      <img className="profile__backdrop" src={zipitImages.v1.src} alt="" width={zipitImages.v1.width} height={zipitImages.v1.height} />
 
-        <div className="hero__desk">
-          <div className="hero__stage" aria-hidden="true">
-            {projects.map((p) => (
-              <div key={p.slug} className="hero__preview" data-active={p.slug === active}>
-                {previews[p.slug]}
-              </div>
-            ))}
+      <div className="container--wide profile__grid">
+        <div className="profile__card">
+          <div className="profile__id">
+            <span className="profile__avatar" aria-hidden="true">
+              aq
+            </span>
+            <div>
+              <p className="profile__name">@alanaqroz</p>
+              <p className="profile__handle">{person.based}</p>
+            </div>
           </div>
 
-          <nav className="hero__index" aria-label="Projetos">
-            <p className="hero__index-label folio">Quatro projetos</p>
-            <ol>
-              {projects.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={caseHref(p.slug)}
-                    className="hero__index-link"
-                    data-active={p.slug === active}
-                    onMouseEnter={() => setActive(p.slug)}
-                    onFocus={() => setActive(p.slug)}
-                  >
-                    <span className="hero__index-num">{p.number}</span>{' '}
-                    <span className="hero__index-title">{p.title}</span>
-                    <span className="visually-hidden">: </span>
-                    <span className="hero__index-cat">{p.category}</span>
-                    <Arrow />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <dl className="profile__stats">
+            <div>
+              <dt>cases</dt>
+              <dd>{stats.cases}</dd>
+            </div>
+            <div>
+              <dt>na App Store</dt>
+              <dd>{stats.appStore}</dd>
+            </div>
+            <div>
+              <dt>em equipe</dt>
+              <dd>{stats.team}</dd>
+            </div>
+          </dl>
+
+          <p className="profile__bio">{person.intro}</p>
+          <p className="profile__disciplines">{person.disciplines.join(' · ')}</p>
+
+          <div className="profile__actions">
+            <Link href={homeHref('trabalhos')} className="btn btn--solid">
+              <span>ver os cases</span>
+              <Arrow direction="down" />
+            </Link>
+            {socialLinks.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
+                <span>{l.label}</span>
+                <span className="visually-hidden"> (abre em nova aba)</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="profile__statement">
+          <h1 id="cover-title" className="profile__headline" tabIndex={-1}>
+            {person.name}
+          </h1>
+          <p className="profile__role">{person.role}</p>
+          <p className="profile__aside">
+            Sou a Lana. Saí de Marabá, no Pará, aos 17 anos para estudar em Curitiba — e desde então venho aprendendo construindo.
+          </p>
         </div>
       </div>
+
+      <nav className="container--wide highlights" aria-label="Destaques: abra um case">
+        <p className="highlights__label">destaques</p>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <Link href={caseHref(p.slug)} className="highlight">
+                <span className="highlight__ring" style={{ viewTransitionName: vt(p.slug, 'icon') }}>
+                  <ProjectAvatar slug={p.slug} size={76} />
+                </span>
+                <span className="highlight__name">{p.title}</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href={homeHref('sobre')} className="highlight">
+              <span className="highlight__ring highlight__ring--me">
+                <span className="highlight__me" aria-hidden="true">
+                  aq
+                </span>
+              </span>
+              <span className="highlight__name">sobre mim</span>
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </section>
   );
 }

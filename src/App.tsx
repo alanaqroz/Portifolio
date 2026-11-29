@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { getProject } from './content/projects';
 import { person } from './content/site';
 import { useRouter } from './lib/router';
@@ -33,7 +33,7 @@ export function App() {
   useReveal(pageKey);
 
   // Título da aba, rolagem e foco a cada troca de página
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = project
       ? `${project.title} — estudo de caso · ${person.name}`
       : `${person.name} — Produto, design e desenvolvimento`;
@@ -61,7 +61,7 @@ export function App() {
         Pular para o conteúdo
       </a>
       <SiteHeader />
-      <main id="conteudo" key={pageKey} className="page-enter" tabIndex={-1}>
+      <main id="conteudo" key={pageKey} tabIndex={-1}>
         {project ? <CaseStudyPage project={project} /> : <HomePage />}
       </main>
       <SiteFooter />

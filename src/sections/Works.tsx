@@ -1,183 +1,187 @@
-import { sectionEyebrow } from '../content/site';
-import type { CSSProperties } from 'react';
+import type { ReactNode } from 'react';
 import { aurisImages, projects, skyboundImages, zipitImages } from '../content/projects';
+import { sectionEyebrow } from '../content/site';
 import type { Project } from '../content/types';
-import { ButtonLink, ExternalLink } from '../components/Links';
-import { DeviceFrame, HandNote, PhotoPrint } from '../components/Paper';
-import { SkyboundProcess } from '../components/Figures';
-import { caseHref } from '../lib/router';
+import { crew, vt, lowerFirst } from '../content/visuals';
+import { ProjectAvatar } from '../components/Avatar';
+import { Arrow } from '../components/Links';
+import { DeviceFrame } from '../components/Paper';
+import { Link, caseHref } from '../lib/router';
 
-const themeVars = (p: Project): CSSProperties =>
-  ({ ['--panel' as string]: p.theme.panel, ['--ink' as string]: p.theme.ink, ['--signature' as string]: p.theme.signature }) as CSSProperties;
+/*
+ * Cases em forma de FEED. Todo post tem a mesma moldura — conta, conteúdo,
+ * rodapé — mas o conteúdo de cada um vem de uma parte diferente das
+ * referências: foto com manchete, celulares na faixa bordô, quarto de
+ * círculo com retícula, mural de notas.
+ */
 
-const byslug = (slug: string) => projects.find((p) => p.slug === slug)!;
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 
-function SpreadHeading({ project }: { project: Project }) {
+function Post({ project, tone, children }: { project: Project; tone: 'screen' | 'paper' | 'oxblood'; children: ReactNode }) {
+  const surface = tone === 'screen' ? 'surface-screen' : tone === 'oxblood' ? 'surface-oxblood' : '';
+  const store = project.links.find((l) => l.href.includes('apps.apple.com'));
   return (
-    <>
-      <p className="spread__number" aria-hidden="true">
-        {project.number}
-      </p>
-      <h3 className="spread__title">
-        <span className="visually-hidden">Projeto {project.number}: </span>
-        {project.title}
-      </h3>
-      <p className="spread__kicker">{project.headline}</p>
-    </>
-  );
-}
-
-/** Ficha técnica igual para todos os projetos: o que muda é a composição em volta. */
-function SpecSheet({ project, extra }: { project: Project; extra?: { label: string; value: string } }) {
-  const rows = [
-    { label: 'Ano', value: project.year ?? '—' },
-    { label: 'Formato', value: project.format },
-    { label: 'Meu papel', value: project.role },
-    extra ?? { label: 'Status', value: project.status },
-  ];
-  return (
-    <dl className="spec">
-      {rows.map((r) => (
-        <div key={r.label}>
-          <dt>{r.label}</dt>
-          <dd>{r.value}</dd>
+    <article id={`projeto-${project.slug}`} className={`post post--${project.slug} ${surface}`} aria-labelledby={`post-${project.slug}`}>
+      <header className="post__bar">
+        <ProjectAvatar slug={project.slug} size={44} ring />
+        <div>
+          <h3 id={`post-${project.slug}`} className="post__name">
+            {project.title}
+          </h3>
+          <p className="post__meta">
+            {project.category.toLowerCase()} · {project.year}
+          </p>
         </div>
-      ))}
-      <div className="spec__stack">
-        <dt>{project.stackNote ? 'Stack da equipe' : 'Feito com'}</dt>
-        <dd>{project.stack.join(', ')}</dd>
-      </div>
-    </dl>
-  );
-}
+        <span className="post__status">{lowerFirst(project.status)}</span>
+      </header>
 
-function SpreadActions({ project }: { project: Project }) {
-  return (
-    <div className="spread__actions">
-      <ButtonLink href={caseHref(project.slug)}>
-        Ler estudo de caso<span className="visually-hidden"> de {project.title}</span>
-      </ButtonLink>
-      {project.links.map((l) => (
-        <ExternalLink key={l.href} href={l.href}>
-          {l.label}
-        </ExternalLink>
-      ))}
-    </div>
-  );
-}
+      <div className="post__body">{children}</div>
 
-function AurisSpread() {
-  const p = byslug('auris');
-  return (
-    <article id="projeto-auris" className="spread spread--auris" style={themeVars(p)} aria-label={`Projeto ${p.number}: ${p.title}`}>
-      <div className="spread__text" data-reveal>
-        <SpreadHeading project={p} />
-        <p className="spread__summary">{p.summary}</p>
-        <SpecSheet project={p} />
-        <SpreadActions project={p} />
-      </div>
-      <div className="spread__visual" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }}>
-        <PhotoPrint image={aurisImages.bento} rotate={-2} className="auris-collage__bento" />
-        <PhotoPrint image={{ ...aurisImages.icon, caption: 'Auris, 2025' }} rotate={6} className="auris-collage__icon" />
-        <HandNote className="spread__margin-note" rotate={-4}>
-          validado com uma usuária com baixa visão
-        </HandNote>
-      </div>
-    </article>
-  );
-}
-
-function ZipItSpread() {
-  const p = byslug('zip-it');
-  return (
-    <article id="projeto-zip-it" className="spread spread--notebook" style={themeVars(p)} aria-label={`Projeto ${p.number}: ${p.title}`}>
-      <div className="notebook__page notebook__page--left" data-reveal>
-        <SpreadHeading project={p} />
-        <p className="spread__summary">{p.summary}</p>
-        <SpecSheet project={p} />
-        <SpreadActions project={p} />
-      </div>
-      <div className="notebook__spiral" aria-hidden="true" />
-      <div className="notebook__page notebook__page--right" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }}>
-        <div className="zip-collage">
-          <PhotoPrint image={zipitImages.store[1]} rotate={-4} className="zip-collage__a" />
-          <PhotoPrint image={zipitImages.store[2]} rotate={3} className="zip-collage__b" />
-          <DeviceFrame image={zipitImages.listScreen} rotate={-2} className="zip-collage__device" />
+      <footer className="post__foot">
+        <p className="post__crew">{crew[project.slug]}</p>
+        <div className="post__actions">
+          {store && (
+            <a href={store.href} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
+              <span>App Store</span>
+              <Arrow direction="up-right" />
+              <span className="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          )}
+          <Link href={caseHref(project.slug)} className="btn btn--solid">
+            <span>abrir case</span>
+            <span className="visually-hidden"> de {project.title}</span>
+            <Arrow />
+          </Link>
         </div>
-        <HandNote className="zip-collage__note" rotate={-3}>
-          destino + clima + duração + tipo de viagem = uma lista só sua
-        </HandNote>
-      </div>
+      </footer>
     </article>
   );
 }
 
-function SkyBoundSpread() {
-  const p = byslug('sky-bound');
+/* Auris — foto grande com a manchete por cima (referência 1, painel do topo) */
+function Auris() {
+  const p = bySlug('auris');
   return (
-    <article id="projeto-sky-bound" className="spread spread--sky" style={themeVars(p)} aria-label={`Projeto ${p.number}: ${p.title}`}>
-      <img className="spread--sky__clouds" src={skyboundImages.clouds.src} alt="" width={skyboundImages.clouds.width} height={skyboundImages.clouds.height} loading="lazy" />
-      <div className="sky-collage" data-reveal>
-        <PhotoPrint image={skyboundImages.icon} rotate={-5} className="sky-collage__icon" />
-        <DeviceFrame image={skyboundImages.launch} rotate={4} className="sky-collage__device" />
-        <PhotoPrint image={skyboundImages.store[1]} rotate={-2} className="sky-collage__print" />
-      </div>
-      <div className="spread__text" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }}>
-        <SpreadHeading project={p} />
-        <p className="spread__summary">{p.summary}</p>
-        <SkyboundProcess />
-        <SpecSheet project={p} />
-        <SpreadActions project={p} />
-      </div>
-    </article>
-  );
-}
-
-function AegisSpread() {
-  const p = byslug('aegis');
-  return (
-    <article id="projeto-aegis" className="spread spread--dossier" style={themeVars(p)} aria-label={`Projeto ${p.number}: ${p.title}`}>
-      <div className="dossier" data-reveal>
-        <div className="dossier__head">
-          <SpreadHeading project={p} />
-          <p className="dossier__stamp">Hackathon · {p.year}</p>
+    <Post project={p} tone="screen">
+      <div className="still">
+        <img className="still__img" src={aurisImages.bento.src} alt={aurisImages.bento.alt} width={aurisImages.bento.width} height={aurisImages.bento.height} loading="lazy" style={{ viewTransitionName: vt(p.slug, 'lead') }} />
+        <div className="still__text">
+          <p className="still__headline">{lowerFirst(p.headline)}</p>
+          <p className="still__sub">{p.summary}</p>
         </div>
-        <p className="spread__summary">{p.summary}</p>
-        <SpecSheet project={p} extra={{ label: 'Domínio', value: 'LGPD, GDPR e ISO 27001' }} />
-        <SpreadActions project={p} />
       </div>
-      <aside className="dossier__clip" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }} aria-label="Ideia central do AEGIS">
-        <p className="dossier__clip-title">Quando a regra muda…</p>
-        <ol>
-          <li>calcula o impacto</li>
-          <li>invalida só o que foi afetado</li>
-          <li>refaz só o necessário</li>
-        </ol>
-      </aside>
-    </article>
+    </Post>
+  );
+}
+
+/* Zip It — fileira de celulares sobre a faixa bordô (referência 2, "social media") */
+function ZipIt() {
+  const p = bySlug('zip-it');
+  return (
+    <Post project={p} tone="paper">
+      <div className="lineup">
+        <div className="lineup__text">
+          <p className="lineup__headline">{lowerFirst(p.headline)}</p>
+          <p className="lineup__sub">{p.summary}</p>
+        </div>
+        <div className="lineup__stage">
+          <div className="lineup__band" aria-hidden="true" />
+          <div className="lineup__phones">
+            <span className="lineup__lead" style={{ viewTransitionName: vt(p.slug, 'lead') }}>
+              <DeviceFrame image={zipitImages.listScreen} rotate={-4} />
+            </span>
+            {zipitImages.v2.slice(0, 3).map((img, i) => (
+              <DeviceFrame key={img.src} image={img} rotate={[5, -2, 6][i]} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </Post>
+  );
+}
+
+/* Sky Bound — quarto de círculo com retícula e dois quadros, um deles desfocado com "+ telas" (referência 1) */
+function SkyBound() {
+  const p = bySlug('sky-bound');
+  const more = p.chapters.reduce((n, c) => n + (c.images?.length ?? 0), 0);
+  return (
+    <Post project={p} tone="screen">
+      <div className="arc">
+        <div className="arc__text">
+          <p className="arc__headline">{lowerFirst(p.headline)}</p>
+          <p className="arc__sub">{p.summary}</p>
+          <div className="arc__tiles">
+            <img src={skyboundImages.store[1].src} alt={skyboundImages.store[1].alt} width={640} height={1385} loading="lazy" />
+            <Link href={caseHref(p.slug)} className="arc__more" aria-label={`Ver mais ${more} imagens no case do ${p.title}`}>
+              <img src={skyboundImages.store[3].src} alt="" width={640} height={1385} loading="lazy" />
+              <span>{more}+</span>
+            </Link>
+          </div>
+        </div>
+        <div className="arc__visual">
+          <div className="arc__dots" aria-hidden="true" />
+          <div className="arc__mask" style={{ viewTransitionName: vt(p.slug, 'lead') }}>
+            <img src={skyboundImages.idvV2.src} alt={skyboundImages.idvV2.alt} width={skyboundImages.idvV2.width} height={skyboundImages.idvV2.height} loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </Post>
+  );
+}
+
+/* AEGIS — mural bordô com notas de papel (referência 2, "skills") */
+function Aegis() {
+  const p = bySlug('aegis');
+  const mine = p.chapters.find((c) => c.id === 'participacao')?.list?.slice(0, 4) ?? [];
+  return (
+    <Post project={p} tone="oxblood">
+      <div className="pinboard">
+        <div className="pinboard__note pinboard__note--main">
+          <span className="tape" aria-hidden="true" />
+          <p className="pinboard__title" style={{ viewTransitionName: vt(p.slug, 'lead') }}>
+            AEGIS
+          </p>
+          <p className="pinboard__headline">{lowerFirst(p.headline)}</p>
+          <p className="pinboard__text">{p.summary}</p>
+        </div>
+        <div className="pinboard__note pinboard__note--b">
+          <p className="pinboard__label">minha parte</p>
+          <ul>
+            {mine.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="pinboard__note pinboard__note--c">
+          <p className="pinboard__label">quando a regra muda</p>
+          <ul>
+            <li>calcula o impacto</li>
+            <li>invalida só o que foi afetado</li>
+            <li>refaz só o necessário</li>
+          </ul>
+        </div>
+      </div>
+    </Post>
   );
 }
 
 export function Works() {
   return (
-    <section id="trabalhos" className="works" aria-labelledby="works-title">
-      <div className="container--wide">
-        <header className="section-head">
-          <p className="eyebrow">{sectionEyebrow('trabalhos')}</p>
-          <h2 id="works-title" className="section-head__title">
-            Trabalhos <em>selecionados</em>
-          </h2>
-          <p className="section-head__intro">
-            Quatro projetos, quatro formatos: um app individual feito em uma semana, um app de viagem feito em dupla, um projeto de acessibilidade em equipe e um hackathon. Cada um aparece do jeito que ele pede.
-          </p>
-        </header>
-
-        <div className="spreads">
-          <AurisSpread />
-          <ZipItSpread />
-          <SkyBoundSpread />
-          <AegisSpread />
-        </div>
+    <section id="trabalhos" className="feed" aria-labelledby="works-title">
+      <div className="container--wide feed__head">
+        <p className="eyebrow">{sectionEyebrow('trabalhos')}</p>
+        <h2 id="works-title" className="feed__title">
+          o que eu já construí <em>— e como</em>
+        </h2>
+        <p className="feed__intro">
+          Quatro cases, quatro formatos: um app individual feito em uma semana, um app de viagem feito em dupla, um projeto de acessibilidade em equipe e um hackathon. Cada um abre como uma sequência de stories.
+        </p>
+      </div>
+      <div className="container--wide feed__list">
+        <Auris />
+        <ZipIt />
+        <SkyBound />
+        <Aegis />
       </div>
     </section>
   );

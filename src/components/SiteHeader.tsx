@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { sections, sectionNumber } from '../content/site';
+import { sections } from '../content/site';
 import { Link, homeHref, useRouter } from '../lib/router';
 
 /** Descobre qual seção da página inicial está no meio da tela. */
@@ -65,7 +65,7 @@ export function SiteHeader() {
         </button>
 
         <nav id="site-nav" className="site-nav" data-open={open} aria-label="Principal">
-          <ol>
+          <ul>
             {sections.map((item) => (
               <li key={item.id}>
                 <Link
@@ -73,14 +73,11 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   aria-current={current === item.id ? 'location' : undefined}
                 >
-                  <span className="site-nav__num" aria-hidden="true">
-                    {sectionNumber(item.id)}
-                  </span>
                   {item.label}
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
       </div>
     </header>

@@ -2,11 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 // Fontes gratuitas (SIL Open Font License), servidas pelo próprio site
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource-variable/inter/index.css';
-import '@fontsource/caveat/latin-500.css';
-import '@fontsource/caveat/latin-700.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
 
 import './styles/tokens.css';
 import './styles/base.css';

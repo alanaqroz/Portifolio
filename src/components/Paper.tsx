@@ -67,19 +67,6 @@ export function DeviceFrame({
   );
 }
 
-/** Etiquetas de tecnologia, como rótulos de arquivo. */
-export function TagList({ items, label = 'Tecnologias' }: { items: string[]; label?: string }) {
-  return (
-    <ul className="tag-list" aria-label={label}>
-      {items.map((item) => (
-        <li key={item} className="tag">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /**
  * Nota de edição: marca, de forma visível e intencional, um conteúdo que ainda
  * precisa ser escrito. Edite o texto em src/content/projects.ts.

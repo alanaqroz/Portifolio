@@ -1,47 +1,117 @@
-import { education, sectionEyebrow, skillGroups } from '../content/site';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { education, habits, sectionEyebrow, skillGroups } from '../content/site';
+import { projects } from '../content/projects';
+import { AvatarStack } from '../components/Avatar';
+import { Link, caseHref } from '../lib/router';
+
+/*
+ * Habilidades como uma tela de app (referência 1): abas em pílula e, em cada
+ * ferramenta, os ícones dos projetos onde ela foi usada — como o
+ * "9 friends like". Ao lado, a formação em tickets com picote e, embaixo,
+ * como eu trabalho, cada hábito com a prova.
+ */
+
+const titleOf = (slug: string) => projects.find((p) => p.slug === slug)!.title;
 
 export function Formation() {
+  const [tab, setTab] = useState(skillGroups[0].id);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const current = skillGroups.find((g) => g.id === tab)!;
+
+  // Setas do teclado trocam de aba (padrão de abas acessíveis)
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = skillGroups.findIndex((g) => g.id === tab);
+    const next = skillGroups[(i + (e.key === 'ArrowRight' ? 1 : -1) + skillGroups.length) % skillGroups.length];
+    setTab(next.id);
+    tabsRef.current?.querySelector<HTMLButtonElement>(`#tab-${next.id}`)?.focus();
+    e.preventDefault();
+  };
+
   return (
-    <section id="formacao" className="formation" aria-labelledby="formation-title">
-      <div className="container--wide">
-        <header className="section-head section-head--on-panel">
-          <p className="eyebrow">{sectionEyebrow('formacao')}</p>
-          <h2 id="formation-title" className="section-head__title">
-            Formação <em>&amp; ferramentas</em>
+    <section id="habilidades" className="skills" aria-labelledby="skills-title">
+      <div className="container--wide skills__grid">
+        <header className="skills__head">
+          <p className="eyebrow">{sectionEyebrow('habilidades')}</p>
+          <h2 id="skills-title" className="skills__title">
+            o que eu sei fazer <em>— e onde fiz</em>
           </h2>
-          <p className="section-head__intro">
-            Em vez de porcentagens, o que uso — e onde usei.
-          </p>
         </header>
 
-        <ol className="index-cards" aria-label="Formação">
-          {education.map((e, i) => (
-            <li key={e.place} className="index-card" style={{ ['--rotate' as string]: `${i % 2 ? 1.2 : -1}deg` }} data-reveal>
-              <p className="index-card__place">{e.place}</p>
-              <p className="index-card__title">{e.title}</p>
-              <p className="index-card__detail">{e.detail}</p>
-              <p className="index-card__status folio">{e.status}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="skills__app">
+          <div className="skills__tabs" role="tablist" aria-label="Grupos de habilidades" ref={tabsRef} onKeyDown={onKey}>
+            {skillGroups.map((g) => (
+              <button
+                key={g.id}
+                id={`tab-${g.id}`}
+                type="button"
+                role="tab"
+                aria-selected={g.id === tab}
+                aria-controls={`panel-${g.id}`}
+                tabIndex={g.id === tab ? 0 : -1}
+                className="skills__tab"
+                onClick={() => setTab(g.id)}
+              >
+                {g.title}
+              </button>
+            ))}
+          </div>
 
-        <div className="skills">
-          {skillGroups.map((group, i) => (
-            <section key={group.title} className="skills__group" aria-labelledby={`skills-${i}`} data-reveal style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}>
-              <h3 id={`skills-${i}`} className="skills__title" lang="en">
-                {group.title}
-              </h3>
-              <p className="skills__note">{group.note}</p>
-              <ul className="skills__list">
-                {group.items.map((item) => (
-                  <li key={item.name}>
-                    <span className="skills__name">{item.name}</span>
-                    {item.usedIn && <span className="skills__used">{item.usedIn}</span>}
-                  </li>
-                ))}
-              </ul>
-            </section>
+          <div id={`panel-${current.id}`} role="tabpanel" aria-labelledby={`tab-${current.id}`} className="skills__panel" key={current.id}>
+            <p className="skills__caption">{current.caption}</p>
+            <ul className="skill-rows">
+              {current.items.map((item) => (
+                <li key={item.name} className="skill-row">
+                  <span className="skill-row__name">{item.name}</span>
+                  {item.uses ? (
+                    <span className="skill-row__uses">
+                      <AvatarStack slugs={item.uses} label={`usado em ${item.uses.map(titleOf).join(', ')}`} />
+                      <span className="skill-row__count">
+                        {item.uses.length === 1 ? titleOf(item.uses[0]) : `${item.uses.length} projetos`}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="skill-row__count">{item.note}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="skills__side">
+          <p className="skills__side-label">formação</p>
+          {education.map((e) => (
+            <div key={e.place} className="pass">
+              <div className="pass__main">
+                <p className="pass__place">{e.place}</p>
+                <p className="pass__title">{e.title}</p>
+                <p className="pass__detail">{e.detail}</p>
+              </div>
+              <div className="pass__stub">
+                <span>status</span>
+                <strong>{e.status.toLowerCase()}</strong>
+              </div>
+            </div>
           ))}
+        </div>
+
+        <div className="skills__habits">
+          <h3 className="skills__habits-title">como eu trabalho</h3>
+          <ul className="habit-cards">
+            {habits.map((h) => {
+              const project = projects.find((p) => p.slug === h.project)!;
+              return (
+                <li key={h.title} className="habit-card">
+                  <p className="habit-card__title">{h.title}</p>
+                  <p className="habit-card__proof">{h.proof}</p>
+                  <Link href={caseHref(project.slug)} className="habit-card__link">
+                    ver no {project.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

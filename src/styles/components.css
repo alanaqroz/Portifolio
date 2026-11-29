@@ -1,16 +1,23 @@
 /* ==========================================================================
    Componentes reutilizáveis
+   PAPEL: tira de filme, faixa rasgada, nota de papel, foto impressa, fita
+   TELA:  ticket, chat, barras de story, celular, botões em pílula
    ========================================================================== */
 
-/* — Anotação manuscrita — */
+/* — Anotação de marcador — */
 .hand-note {
-  font-family: var(--font-hand);
-  font-weight: 500;
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
   line-height: 1.15;
-  color: var(--color-rust-text);
+  color: var(--accent);
   transform: rotate(var(--rotate, 0deg));
   transform-origin: left center;
+}
+
+.surface-screen .hand-note,
+.surface-oxblood .hand-note {
+  color: var(--color-blush);
 }
 
 /* — Fita adesiva — */
@@ -22,18 +29,18 @@
   height: 24px;
   translate: -50% 0;
   rotate: -4deg;
-  background: var(--color-tape);
-  box-shadow: 0 1px 2px rgba(104, 74, 61, 0.12);
+  background: rgba(246, 242, 234, 0.72);
+  box-shadow: 0 1px 2px rgba(29, 20, 20, 0.15);
   clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
   z-index: 2;
 }
 
-/* — Foto impressa (polaroid) — */
+/* — Foto impressa — */
 .photo-print {
   position: relative;
   margin: 0;
-  padding: 0.55rem 0.55rem 0;
-  background: #fffdf8;
+  padding: 0.5rem 0.5rem 0;
+  background: #fbf8f2;
   box-shadow: var(--shadow-paper);
   transform: rotate(var(--rotate, 0deg));
   transition:
@@ -43,20 +50,19 @@
 
 .photo-print img {
   width: 100%;
-  background: var(--color-sky-soft);
+  background: var(--color-stone);
 }
 
 .photo-print figcaption {
-  padding: 0.5rem 0.2rem 0.65rem;
-  font-family: var(--font-hand);
-  font-weight: 500;
-  font-size: 1.1rem;
-  line-height: 1.1;
-  color: var(--color-coffee);
+  padding: 0.5rem 0.2rem 0.6rem;
+  font-family: var(--font-type);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--color-ink-soft);
 }
 
 .photo-print:not(:has(figcaption)) {
-  padding-bottom: 1.6rem;
+  padding-bottom: 1.4rem;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -66,7 +72,7 @@
   }
 }
 
-/* — Moldura de iPhone — */
+/* — Celular — */
 .device {
   --device-w: 15rem;
   position: relative;
@@ -74,10 +80,10 @@
   margin: 0;
   padding: 0.55rem;
   border-radius: calc(var(--device-w) * 0.16);
-  background: #22303a;
+  background: #161010;
   box-shadow:
-    inset 0 0 0 1.5px #4b5d68,
-    var(--shadow-device);
+    inset 0 0 0 1.5px #3b2d2c,
+    var(--shadow-screen);
   transform: rotate(var(--rotate, 0deg));
 }
 
@@ -86,7 +92,7 @@
   aspect-ratio: 402 / 874;
   overflow: hidden;
   border-radius: calc(var(--device-w) * 0.13);
-  background: var(--color-sky-soft);
+  background: var(--color-night-soft);
 }
 
 .device__screen img {
@@ -104,95 +110,194 @@
   height: 3.6%;
   translate: -50% 0;
   border-radius: 999px;
-  background: #11181d;
+  background: #0b0707;
   z-index: 1;
 }
 
-.device--small {
-  --device-w: 9.5rem;
+/* — Ticket (referência 1) — */
+.ticket {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-lift);
+  color: var(--color-ink);
 }
 
-/* Placeholder intencional: visor de câmera desenhado */
-.viewfinder {
-  position: absolute;
-  inset: 0;
+.ticket__head {
   display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 46%, rgba(255, 245, 207, 0.9), transparent 55%),
-    repeating-linear-gradient(135deg, rgba(70, 93, 104, 0.06) 0 10px, transparent 10px 20px),
-    var(--color-sky-soft);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
 }
 
-.viewfinder__corners {
-  position: absolute;
-  inset: 26% 16%;
-  --c: var(--color-ink-strong);
-  background:
-    linear-gradient(var(--c), var(--c)) top left / 22% 2px,
-    linear-gradient(var(--c), var(--c)) top left / 2px 22%,
-    linear-gradient(var(--c), var(--c)) top right / 22% 2px,
-    linear-gradient(var(--c), var(--c)) top right / 2px 22%,
-    linear-gradient(var(--c), var(--c)) bottom left / 22% 2px,
-    linear-gradient(var(--c), var(--c)) bottom left / 2px 22%,
-    linear-gradient(var(--c), var(--c)) bottom right / 22% 2px,
-    linear-gradient(var(--c), var(--c)) bottom right / 2px 22%;
-  background-repeat: no-repeat;
+.ticket__kicker {
+  font-family: var(--font-type);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-oxblood);
 }
 
-.viewfinder__label {
-  position: absolute;
-  bottom: 12%;
-  left: 10%;
-  right: 10%;
-  text-align: center;
-  font-family: var(--font-hand);
-  font-weight: 500;
-  font-size: calc(var(--device-w) * 0.085);
-  line-height: 1.1;
-  color: var(--color-ink-strong);
+.ticket__title {
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-oxblood);
 }
 
-/* — Etiquetas — */
-.tag-list {
+.ticket__thumb {
+  width: 4.5rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--shadow-paper);
+}
+
+.ticket__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket__rows {
+  margin: 0;
+  margin-inline: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: calc(var(--radius-card) - 6px);
+  background: var(--gradient-card);
+  color: var(--color-white);
+}
+
+.ticket__rows > div {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--step--1);
+}
+
+.ticket__rows > div:last-child {
+  border-bottom: 0;
+}
+
+.ticket__rows dt {
+  color: var(--color-blush);
+}
+
+.ticket__rows dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* — Chat (referência 1) — */
+.chat {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--color-oxblood-deep), #2a0809 60%, var(--color-night));
+  box-shadow: var(--shadow-screen);
+  color: var(--color-white);
+}
+
+.chat__bar {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.chat__name {
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.chat__status {
+  font-size: 0.75rem;
+  color: var(--color-blush);
+}
+
+.chat__status::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #7fd18b;
+  vertical-align: middle;
+}
+
+.chat__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
   list-style: none;
 }
 
-.tag {
-  padding: 0.28rem 0.6rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 253, 248, 0.5);
-  font-size: var(--step--2);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--ink, var(--heading));
+.chat__day {
+  align-self: center;
+  font-family: var(--font-type);
+  font-size: 0.75rem;
+  color: var(--color-blush);
 }
 
-/* — Nota de edição (conteúdo a preencher) — */
+.chat__msg {
+  max-width: 85%;
+  padding: 0.7rem 0.95rem;
+  border-radius: 16px;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.chat__msg--them {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-ink);
+}
+
+.chat__msg--me {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: var(--color-oxblood);
+  color: var(--color-white);
+}
+
+.chat__msg time {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-type);
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-align: right;
+}
+
+/* — Nota de edição — */
 .editor-note {
   margin-top: var(--space-5);
   padding: var(--space-4) var(--space-5);
-  border: 1.5px dashed var(--color-rust-text);
-  background: repeating-linear-gradient(-45deg, rgba(185, 92, 53, 0.05) 0 8px, transparent 8px 16px), var(--color-paper);
-  color: var(--color-coffee);
+  border: 1.5px dashed var(--color-oxblood);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-size: var(--step--1);
 }
 
 .editor-note__title {
   margin-bottom: var(--space-1);
   font-family: var(--font-hand);
-  font-weight: 700;
   font-size: 1.3rem;
-  color: var(--color-rust-text);
+  color: var(--color-oxblood);
 }
 
-/* — Botões e links — */
+/* — Botões em pílula (referência 1) — */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -201,7 +306,6 @@
   font-family: var(--font-sans);
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -211,39 +315,53 @@
 }
 
 .btn--solid {
-  padding: 0.7rem 1.2rem;
-  border: 1.5px solid var(--color-ink-strong);
-  background: var(--color-ink-strong);
-  color: var(--color-paper);
+  padding: 0.65rem 1.3rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-card);
+  color: var(--color-white);
 }
 
 .btn--solid:hover {
-  background: var(--color-coffee);
-  border-color: var(--color-coffee);
+  background: var(--color-oxblood-deep);
+}
+
+.surface-oxblood .btn--solid {
+  background: var(--color-white);
+  color: var(--color-oxblood);
+}
+
+.surface-oxblood .btn--solid:hover {
+  background: var(--color-paper);
 }
 
 .btn--outline {
-  padding: 0.65rem 1.1rem;
+  padding: 0.6rem 1.2rem;
   border: 1.5px solid currentColor;
-  color: var(--ink, var(--color-ink-strong));
+  border-radius: var(--radius-pill);
+  color: var(--heading);
 }
 
 .btn--outline:hover {
-  background: var(--color-ink-strong);
-  border-color: var(--color-ink-strong);
-  color: var(--color-paper);
+  background: var(--heading);
+  color: var(--bg);
 }
 
 .btn--text {
   padding: 0.5rem 0;
-  color: var(--ink, var(--color-ink-strong));
+  color: var(--heading);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
 }
 
 .btn--text:hover {
-  color: var(--color-rust-text);
+  color: var(--accent);
+}
+
+.surface-screen .btn--text:hover,
+.surface-oxblood .btn--text:hover {
+  color: var(--color-blush);
 }
 
 .arrow {
@@ -257,11 +375,89 @@
   }
 }
 
-/* Pequeno ponto de cor usado em rótulos */
-.dot {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
+/* — Avatar de projeto — */
+.avatar {
+  --size: 40px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
   border-radius: 50%;
-  background: var(--color-rust);
+  background: var(--gradient-card);
+  color: var(--color-white);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar__initials {
+  font-size: calc(var(--size) * 0.34);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.avatar--ring {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--color-oxblood-bright);
+}
+
+/* Pilha de avatares ("9 friends like") */
+.avatar-stack {
+  display: inline-flex;
+}
+
+.avatar-stack .avatar {
+  box-shadow: 0 0 0 2px var(--color-night);
+}
+
+.avatar-stack .avatar + .avatar {
+  margin-left: -8px;
+}
+
+/* — Botão redondo (setas dos stories) — */
+.round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.round-btn:hover:not(:disabled) {
+  background: var(--color-oxblood);
+  border-color: var(--color-oxblood);
+}
+
+.round-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.round-btn--wide {
+  padding: 0 1.2rem;
+  background: var(--gradient-card);
+  border-color: transparent;
+}
+
+.round-btn:focus-visible {
+  outline: 3px solid var(--color-blush);
+  outline-offset: 2px;
 }
